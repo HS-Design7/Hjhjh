@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف | محمد وسهام</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Gulzar&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, canvas, .wax-btn, .btn, .brand-link, .audio-toggle {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+  }
+  button:focus, a:focus, canvas:focus {
+    outline: none;
+  }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid rgba(217, 184, 108, 0.7);
+    outline-offset: 2px;
+  }
+
+  :root {
+    --couple-photo: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80');
+    --gold-frame-img: url('./PicsArt_12-24-02.03.40.png');
+    --font-calligraphy: 'Aref Ruqaa', 'Gulzar', serif;
+    --font-thin-names: 'Gulzar', 'Aref Ruqaa', serif;
+    --scroll-texture: none;
+
+    --paper-light-grad: linear-gradient(180deg, #ffffff 0%, #fcf8f1 55%, #f7f1e6 100%);
+
+    --edge-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' viewBox='0 0 64 14'%3E%3Cpath d='M0 13 Q16 2 32 13 Q48 2 64 13' fill='none' stroke='%23c8a252' stroke-opacity='0.48' stroke-width='1.15'/%3E%3Ccircle cx='32' cy='9' r='1.4' fill='%23c8a252' fill-opacity='0.55'/%3E%3C/svg%3E");
+    --edge-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='14' viewBox='0 0 64 14'%3E%3Cpath d='M0 13 Q16 2 32 13 Q48 2 64 13' fill='none' stroke='%23f6e4bc' stroke-opacity='0.45' stroke-width='1.15'/%3E%3Ccircle cx='32' cy='9' r='1.4' fill='%23f6e4bc' fill-opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100vh;
+    background: #d8cfc3;
+    display: flex;
+    justify-content: center;
+    padding: 26px 14px 56px;
+    font-family: var(--font-thin-names);
+    color: #3a2622;
+  }
+
+  body.gate-locked {
+    overflow: hidden;
+    touch-action: none;
+  }
+
+  .audio-toggle {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1.2px solid #c8a252;
+    background: rgba(58, 38, 34, 0.92);
+    color: #fff6e3;
+    font-family: var(--font-calligraphy);
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease, transform 0.2s ease;
+  }
+  .audio-toggle.ready {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .audio-toggle:active { transform: scale(0.96); }
+
+  .doves-wrap {
+    width: 100%;
+    max-width: 108px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .doves-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+  }
+  .doves-dark { color: #7a5828; }
+  .doves-light { color: #f6e4bc; }
+  .dove-left {
+    transform-box: fill-box;
+    transform-origin: 85% 65%;
+    animation: doveLeftFlutter 3.2s ease-in-out infinite;
+  }
+  .dove-right {
+    transform-box: fill-box;
+    transform-origin: 15% 65%;
+    animation: doveRightFlutter 3.2s ease-in-out infinite;
+  }
+  .heart {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: heartPulse 2.1s ease-in-out infinite;
+  }
+  @keyframes doveLeftFlutter {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(-2px, -3px) rotate(-3deg); }
+  }
+  @keyframes doveRightFlutter {
+    0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+    50% { transform: translate(2px, -3px) rotate(3deg); }
+  }
+  @keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .phone-stage {
+    width: 100%;
+    max-width: 416px;
+    background: transparent;
+    border-radius: 34px;
+    box-shadow:
+      0 34px 72px rgba(32, 18, 16, 0.30),
+      0 10px 22px rgba(32, 18, 16, 0.16);
+    overflow: hidden;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .manuscript-paper {
+    position: relative;
+    overflow: hidden;
+  }
+  .manuscript-paper > *:not(.manuscript-layer):not(.edge-top):not(.edge-bottom):not(.frame-overlay) {
+    position: relative;
+    z-index: 3;
+  }
+  .manuscript-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: var(--scroll-texture);
+    background-size: 320px 320px;
+    background-repeat: repeat;
+  }
+  .section-hero .manuscript-layer,
+  .section-place .manuscript-layer {
+    mix-blend-mode: multiply;
+    opacity: 0.28;
+  }
+  .section-olive .manuscript-layer,
+  .section-sky .manuscript-layer {
+    mix-blend-mode: overlay;
+    opacity: 0.46;
+  }
+
+  .manuscript-paper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    box-shadow:
+      inset 16px 0 24px rgba(42, 25, 16, 0.13),
+      inset -16px 0 24px rgba(42, 25, 16, 0.13),
+      inset 0 14px 20px rgba(42, 25, 16, 0.10),
+      inset 0 -14px 20px rgba(42, 25, 16, 0.12);
+  }
+  .section-hero.manuscript-paper::after,
+  .section-place.manuscript-paper::after {
+    box-shadow:
+      inset 12px 0 20px rgba(140, 114, 78, 0.08),
+      inset -12px 0 20px rgba(140, 114, 78, 0.08),
+      inset 0 10px 16px rgba(140, 114, 78, 0.06),
+      inset 0 -10px 16px rgba(140, 114, 78, 0.07);
+  }
+
+  /* تمديد الإطار على حواف كل صفحة بالكامل */
+  .frame-overlay {
+    position: absolute;
+    inset: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    object-fit: fill;
+    pointer-events: none;
+    z-index: 10;
+    user-select: none;
+  }
+  .frame-overlay.blend-white-bg {
+    mix-blend-mode: multiply;
+    opacity: 0.94;
+  }
+  .frame-overlay.frame-dark-gold {
+    background: linear-gradient(135deg, #f3d793 0%, #c89f45 50%, #f7e4b2 100%);
+    -webkit-mask: var(--gold-frame-img) center / 100% 100% no-repeat;
+    mask: var(--gold-frame-img) center / 100% 100% no-repeat;
+    opacity: 0.92;
+  }
+
+  .edge-pattern-dark .edge-top,
+  .edge-pattern-dark .edge-bottom,
+  .edge-pattern-light .edge-top,
+  .edge-pattern-light .edge-bottom {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    height: 12px;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-position: center;
+    z-index: 4;
+    opacity: 0.28;
+  }
+  .edge-pattern-dark .edge-top { top: 14px; background-image: var(--edge-gold); }
+  .edge-pattern-dark .edge-bottom { bottom: 14px; background-image: var(--edge-gold); transform: scaleY(-1); }
+  .edge-pattern-light .edge-top { top: 14px; background-image: var(--edge-light); }
+  .edge-pattern-light .edge-bottom { bottom: 14px; background-image: var(--edge-light); transform: scaleY(-1); }
+
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px auto 24px;
+    max-width: 220px;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d9b86c, transparent);
+  }
+  .ornament svg { width: 20px; height: 20px; fill: #c8a252; flex-shrink: 0; }
+  .ornament.light::before,
+  .ornament.light::after { background: linear-gradient(90deg, transparent, rgba(246, 228, 188, 0.78), transparent); }
+  .ornament.light svg { fill: #f6e4bc; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.14s; }
+  .reveal-delay-2 { transition-delay: 0.28s; }
+
+  /* كتابة تدريجية بطيئة بالقلم للاسمين فقط بدون أي خط */
+  .couple-names {
+    font-family: var(--font-thin-names);
+    font-weight: 400;
+    font-size: 52px;
+    color: #6e2c36;
+    line-height: 1.3;
+    margin: 6px 0 16px;
+    min-height: 76px;
+    text-align: center;
+    padding-inline: 10px;
+  }
+  .names-pen-write {
+    clip-path: inset(0 0 0 100%);
+    opacity: 0.01;
+    will-change: clip-path, opacity;
+  }
+  .names-pen-write.writing {
+    animation: gradualInkWrite 5.8s cubic-bezier(0.22, 0.08, 0.25, 1) forwards;
+  }
+  @keyframes gradualInkWrite {
+    0% {
+      opacity: 1;
+      clip-path: inset(0 0 0 100%);
+    }
+    100% {
+      opacity: 1;
+      clip-path: inset(0 0 0 0%);
+    }
+  }
+
+  .gate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(24, 13, 12, 0.56);
+    backdrop-filter: blur(4px);
+    padding: 14px;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  .gate-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .gate-card {
+    position: relative;
+    width: 100%;
+    max-width: 396px;
+    height: 640px;
+    border-radius: 30px;
+    overflow: hidden;
+    background: #f2ece2;
+    box-shadow:
+      0 36px 80px rgba(0, 0, 0, 0.48),
+      0 10px 26px rgba(0, 0, 0, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    perspective: 2600px;
+    transform-style: preserve-3d;
+  }
+
+  .gate-underlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16% 15%;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(36, 16, 20, 0.48) 0%, rgba(36, 16, 20, 0.72) 100%);
+    overflow: hidden;
+  }
+  .gate-underlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--couple-photo) center/cover no-repeat;
+    filter: saturate(1.06) contrast(1.04);
+    z-index: -1;
+  }
+  .gate-underlay .sub-tag { color: #f6e4bc; opacity: 1; text-shadow: 0 2px 10px rgba(0,0,0,0.55); }
+  .gate-underlay .couple-names { color: #fffaf0; opacity: 1; clip-path: none; text-shadow: 0 4px 18px rgba(0,0,0,0.68); }
+  .gate-underlay .hero-meta { color: #fff6e3; margin-top: 12px; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+
+  .crease-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 38px;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(35, 18, 16, 0.38) 50%, rgba(0,0,0,0) 100%);
+    transition: opacity 0.7s ease;
+  }
+
+  .gate-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 3;
+    background-color: #efe7da;
+    background-image: var(--scroll-texture);
+    background-size: 320px 320px;
+    background-repeat: repeat;
+    overflow: hidden;
+    backface-visibility: hidden;
+    transition: transform 1.65s cubic-bezier(0.18, 0.82, 0.22, 1), opacity 1.35s ease, box-shadow 1.2s ease;
+  }
+  .leaf-left {
+    left: 0;
+    transform-origin: left center;
+    box-shadow: inset 12px 0 20px rgba(42, 25, 16, 0.1), inset 0 2px 6px rgba(255,255,255,0.65);
+  }
+  .leaf-right {
+    right: 0;
+    transform-origin: right center;
+    box-shadow: inset -12px 0 20px rgba(42, 25, 16, 0.1), inset 0 2px 6px rgba(255,255,255,0.65);
+  }
+
+  .wax-seal-wrap {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    width: 186px;
+    height: 186px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.55s ease, opacity 0.6s ease;
+  }
+  .wax-btn {
+    position: relative;
+    width: 162px;
+    height: 162px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter:
+      drop-shadow(0 10px 14px rgba(32, 12, 15, 0.36))
+      drop-shadow(0 4px 0 #381016);
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+  .wax-svg { width: 100%; height: 100%; overflow: visible; }
+  .wax-monogram {
+    position: absolute;
+    font-family: var(--font-calligraphy);
+    font-size: 34px;
+    font-weight: 400;
+    color: #fff0d0;
+    letter-spacing: 1.5px;
+    text-shadow:
+      0 -1px 1px rgba(255, 224, 190, 0.35),
+      0 2px 4px rgba(18, 3, 6, 0.9);
+    pointer-events: none;
+  }
+
+  .gate-caption {
+    position: absolute;
+    bottom: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    font-family: var(--font-calligraphy);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #3f1820;
+    background: #fffdf9;
+    border: 1.5px solid #c8a252;
+    padding: 11px 28px;
+    border-radius: 999px;
+    white-space: nowrap;
+    box-shadow:
+      0 10px 22px rgba(32, 18, 16, 0.2),
+      inset 0 1px 0 #ffffff;
+    transition: opacity 0.6s ease;
+  }
+
+  .gate-overlay.open .crease-shadow { opacity: 1; animation: fadeCrease 1.65s forwards; }
+  @keyframes fadeCrease {
+    0% { opacity: 0.75; }
+    65% { opacity: 0.45; }
+    100% { opacity: 0; }
+  }
+  .gate-overlay.open .leaf-left {
+    transform: rotateY(-112deg);
+    opacity: 0.16;
+    box-shadow: inset -40px 0 50px rgba(0, 0, 0, 0.28);
+  }
+  .gate-overlay.open .leaf-right {
+    transform: rotateY(112deg);
+    opacity: 0.16;
+    box-shadow: inset 40px 0 50px rgba(0, 0, 0, 0.28);
+  }
+  .gate-overlay.open .wax-seal-wrap,
+  .gate-overlay.open .gate-caption {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .section-hero {
+    min-height: 620px;
+    padding: 16% 15%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--paper-light-grad);
+  }
+  .sub-tag {
+    font-family: var(--font-calligraphy);
+    font-size: 19px;
+    font-weight: 400;
+    color: #8b692b;
+    margin-bottom: 18px;
+    min-height: 34px;
+    text-align: center;
+  }
+  .hero-meta {
+    font-family: var(--font-thin-names);
+    font-weight: 400;
+    font-size: 19px;
+    color: #3a2622;
+    line-height: 2.4;
+    margin-top: 6px;
+    text-align: center;
+  }
+
+  .section-olive {
+    min-height: 480px;
+    background: #6e2c36;
+    color: #fffaf0;
+    padding: 16% 15%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-top: 2px solid #d9b86c;
+    box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.16);
+  }
+  .section-olive h2 { font-family: var(--font-calligraphy); font-weight: 400; font-size: 30px; margin-bottom: 12px; }
+  .banner-ribbon {
+    background: #faf6f0;
+    color: #3a2622;
+    border-radius: 18px;
+    padding: 20px 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 10px 0 26px;
+    border: 1.5px solid #d9b86c;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 #fff;
+  }
+  .cd-num { display: block; font-family: var(--font-calligraphy); font-weight: 400; font-size: 25px; color: #6e2c36; margin-bottom: 4px; }
+  .cd-lbl { font-family: var(--font-thin-names); font-weight: 400; font-size: 15px; color: #6e574e; }
+  .olive-note { font-family: var(--font-calligraphy); font-weight: 400; font-size: 20px; color: #f6e4bc; }
+
+  .section-sky {
+    min-height: 560px;
+    background: #4e3932;
+    padding: 16% 15%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.18);
+  }
+  .sky-title { font-family: var(--font-calligraphy); font-weight: 400; font-size: 30px; color: #fff6e3; margin-bottom: 12px; }
+
+  .scratch-frame-wrap {
+    position: relative;
+    width: 248px;
+    height: 248px;
+    max-width: 100%;
+    margin: 10px auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .scratch-ornate-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.42));
+  }
+  .scratch-card {
+    position: relative;
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #e6cb8c;
+    background: #faf6f0;
+    box-shadow:
+      inset 0 0 0 2px rgba(139, 105, 43, 0.55),
+      0 12px 26px rgba(0, 0, 0, 0.36);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .scratch-secret { padding: 18px 14px; background: #faf6f0; color: #3a2622; font-family: var(--font-thin-names); font-weight: 400; font-size: 16px; line-height: 1.75; text-align: center; }
+  .scratch-secret strong { display: block; font-family: var(--font-calligraphy); font-weight: 400; font-size: 25px; margin-bottom: 8px; color: #6e2c36; }
+  canvas#scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    cursor: pointer;
+    touch-action: none;
+    transition: opacity 0.65s ease;
+  }
+  canvas#scratchCanvas.revealed {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .scratch-hint { font-family: var(--font-calligraphy); font-weight: 400; font-size: 17px; color: #f3e4c4; }
+
+  .section-place {
+    min-height: 620px;
+    background: var(--paper-light-grad);
+    padding: 16% 15% 15%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    border-top: 2px solid rgba(217, 184, 108, 0.55);
+  }
+  .section-place h3 { font-family: var(--font-calligraphy); font-weight: 400; font-size: 30px; color: #6e2c36; margin-bottom: 10px; }
+  .place-text { font-family: var(--font-thin-names); font-weight: 400; font-size: 18px; color: #523b35; line-height: 2.2; margin-bottom: 26px; }
+  .actions { display: flex; flex-direction: column; gap: 14px; width: 100%; margin: 0 auto 42px; }
+  .btn { text-decoration: none; padding: 13px 15px; border-radius: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; }
+  .btn:active { transform: translateY(2px); }
+  .btn-content { display: flex; flex-direction: column; align-items: flex-start; text-align: right; }
+  .btn-title { font-family: var(--font-calligraphy); font-weight: 400; font-size: 16px; line-height: 1.3; }
+  .btn-sub { font-family: var(--font-thin-names); font-size: 12px; opacity: 0.88; margin-top: 2px; }
+  .btn-arrow { font-size: 16px; opacity: 0.9; }
+  .btn-map { background: #3a2622; color: #fff6e3; border: 1px solid rgba(217, 184, 108, 0.55); box-shadow: 0 5px 0 #211411, 0 10px 18px rgba(33, 20, 17, 0.24); }
+  .btn-cal { background: #faf6f0; color: #3a2622; border: 1.2px solid #c8a252; box-shadow: 0 5px 0 #cbb58a, 0 10px 18px rgba(58, 38, 34, 0.14); }
+  .btn-wa { background: #6e2c36; color: #fffaf0; border: 1px solid rgba(244, 222, 166, 0.65); box-shadow: 0 5px 0 #42171e, 0 10px 18px rgba(66, 23, 30, 0.25); }
+
+  .brand-footer {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(200, 162, 82, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 11px;
+    letter-spacing: 1.1px;
+    color: rgba(110, 44, 54, 0.72);
+    direction: ltr;
+  }
+  .brand-link {
+    font-weight: 600;
+    color: rgba(139, 105, 43, 0.92);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(139, 105, 43, 0.45);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .brand-link:hover {
+    color: #6e2c36;
+    border-bottom-color: #6e2c36;
+  }
+</style>
+</head>
+<body class="gate-locked">
+
+  <audio id="inviteMusic" src="./music.mp3" preload="auto" loop></audio>
+  <button type="button" class="audio-toggle" id="audioToggle" onclick="toggleMusic()" aria-label="تشغيل أو إيقاف الموسيقى">
+    <span id="audioIcon">🔊</span>
+    <span id="audioLabel">الموسيقى</span>
+  </button>
+
+  <svg width="0" height="0" style="position:absolute;visibility:hidden;" aria-hidden="true">
+    <defs>
+      <g id="doves-symbol">
+        <g class="dove-left">
+          <path d="M158 118 C144 98, 122 90, 104 74 C96 67, 94 58, 99 57 C104 56, 109 65, 113 73 C113 61, 116 50, 122 50 C127 50, 128 62, 130 74 C134 63, 140 54, 145 57 C150 60, 145 75, 143 87 C152 82, 161 81, 167 88 C172 94, 170 107, 163 118 Z" stroke="currentColor" stroke-width="5.2" stroke-linejoin="round"/>
+          <path d="M165 121 C169 102, 167 86, 156 82 C146 78, 138 86, 135 99 C125 86, 106 78, 86 62 C81 58, 77 61, 78 68 C79 74, 84 78, 89 81 C79 79, 74 82, 75 88 C76 94, 84 98, 93 100 C83 101, 78 105, 80 111 C82 116, 92 119, 103 120 C93 122, 89 126, 91 131 C94 135, 105 136, 117 134 C111 140, 102 145, 88 147 C81 148, 78 151, 80 156 C82 160, 89 161, 97 160 C89 164, 85 167, 87 171 C89 175, 98 175, 106 172 C101 177, 100 181, 103 183 C108 186, 116 182, 122 174 C128 166, 133 161, 144 159 C160 157, 170 146, 172 130 C173 124, 173 118, 175 113 C177 109, 181 107, 186 105" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="160" cy="96" r="2.8" fill="currentColor"/>
+        </g>
+        <g class="dove-right">
+          <path d="M262 118 C276 98, 298 90, 316 74 C324 67, 326 58, 321 57 C316 56, 311 65, 307 73 C307 61, 304 50, 298 50 C293 50, 292 62, 290 74 C286 63, 280 54, 275 57 C270 60, 275 75, 277 87 C268 82, 259 81, 253 88 C248 94, 250 107, 257 118 Z" stroke="currentColor" stroke-width="5.2" stroke-linejoin="round"/>
+          <path d="M255 121 C251 102, 253 86, 264 82 C274 78, 282 86, 285 99 C295 86, 314 78, 334 62 C339 58, 343 61, 342 68 C341 74, 336 78, 331 81 C341 79, 346 82, 345 88 C344 94, 336 98, 327 100 C337 101, 342 105, 340 111 C338 116, 328 119, 317 120 C327 122, 331 126, 329 131 C326 135, 315 136, 303 134 C309 140, 318 145, 332 147 C339 148, 342 151, 340 156 C338 160, 331 161, 323 160 C331 164, 335 167, 333 171 C331 175, 322 175, 314 172 C319 177, 320 181, 317 183 C312 186, 304 182, 298 174 C292 166, 287 161, 276 159 C260 157, 250 146, 248 130 C247 124, 247 118, 245 113 C243 109, 239 107, 234 105" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="260" cy="96" r="2.8" fill="currentColor"/>
+        </g>
+        <g class="heart">
+          <path d="M210 56 C204 46, 192 44, 192 55 C192 64, 202 71, 210 78 C218 71, 228 64, 228 55 C228 44, 216 46, 210 56 Z" stroke="currentColor" stroke-width="5.6" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="gate-overlay" id="gate">
+    <div class="gate-card">
+      <div class="gate-underlay">
+        <div class="sub-tag" style="min-height:auto;">بارك الله لكما وبارك عليكما</div>
+        <div class="couple-names" style="font-size:44px;min-height:auto;opacity:1;">محمد &amp; سهام</div>
+        <div class="hero-meta">30 ديسمبر 2026 – 8:00 مساءً</div>
+      </div>
+
+      <div class="gate-leaf leaf-left"></div>
+      <div class="gate-leaf leaf-right"></div>
+      <div class="crease-shadow"></div>
+
+      <div class="wax-seal-wrap">
+        <button type="button" class="wax-btn" onclick="unlockGate()" aria-label="فتح الدعوة">
+          <svg class="wax-svg" viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxGrad" cx="35%" cy="28%" r="70%">
+                <stop offset="0%" stop-color="#b44f5c"/>
+                <stop offset="55%" stop-color="#762d37"/>
+                <stop offset="100%" stop-color="#3c1118"/>
+              </radialGradient>
+              <radialGradient id="waxRim" cx="50%" cy="50%" r="55%">
+                <stop offset="72%" stop-color="#5c1f28" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#26090e" stop-opacity="0.72"/>
+              </radialGradient>
+            </defs>
+            <path fill="url(#waxGrad)" d="M70,8 C83,7 94,15 106,19 C118,23 127,34 129,48 C131,61 135,73 128,86 C122,99 124,113 111,121 C99,129 85,127 72,131 C59,135 45,131 34,122 C23,113 12,106 11,92 C10,78 6,64 12,51 C18,38 18,24 31,17 C43,10 56,9 70,8 Z"/>
+            <path fill="url(#waxRim)" d="M70,8 C83,7 94,15 106,19 C118,23 127,34 129,48 C131,61 135,73 128,86 C122,99 124,113 111,121 C99,129 85,127 72,131 C59,135 45,131 34,122 C23,113 12,106 11,92 C10,78 6,64 12,51 C18,38 18,24 31,17 C43,10 56,9 70,8 Z"/>
+            <circle cx="70" cy="70" r="44" fill="#5b2029" stroke="#e4c686" stroke-opacity="0.78" stroke-width="1.8"/>
+            <circle cx="70" cy="70" r="39" fill="none" stroke="#f7e6c4" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 3"/>
+            <ellipse cx="52" cy="36" rx="14" ry="6" transform="rotate(-24 52 36)" fill="#ffd8c8" opacity="0.28"/>
+          </svg>
+          <span class="wax-monogram">M&amp;S</span>
+        </button>
+      </div>
+
+      <div class="gate-caption">اضغط على ختم الشمع لفتح الدعوة</div>
+    </div>
+  </div>
+
+  <main class="phone-stage">
+    <!-- الصفحة الأولى -->
+    <section class="section-hero manuscript-paper edge-pattern-dark">
+      <div class="manuscript-layer" aria-hidden="true"></div>
+      <img class="frame-overlay blend-white-bg gold-frame-source" src="./PicsArt_12-24-02.03.40.png" alt="" aria-hidden="true">
+      <div class="edge-top" aria-hidden="true"></div>
+      <div class="edge-bottom" aria-hidden="true"></div>
+
+      <div class="doves-wrap doves-dark" aria-hidden="true">
+        <svg class="doves-svg" viewBox="0 0 420 170" fill="none"><use href="#doves-symbol"/></svg>
+      </div>
+
+      <div class="sub-tag" id="typeSubTag">بارك الله لكما وبارك عليكما وجمع بينكما في خير</div>
+      <h1 class="couple-names names-pen-write" id="typeNames">محمد &amp; سهام</h1>
+
+      <div class="ornament reveal reveal-delay-1" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+
+      <div class="hero-meta reveal reveal-delay-2">
+        الأربعاء 30 ديسمبر 2026<br>
+        الساعة 8:00 مساءً<br>
+        السقيلبية – حماة – سوريا
+      </div>
+    </section>
+
+    <!-- القسم الثاني -->
+    <section class="section-olive manuscript-paper edge-pattern-light">
+      <div class="manuscript-layer" aria-hidden="true"></div>
+      <div class="frame-overlay frame-dark-gold" aria-hidden="true"></div>
+      <div class="edge-top" aria-hidden="true"></div>
+      <div class="edge-bottom" aria-hidden="true"></div>
+
+      <div class="doves-wrap doves-light reveal" aria-hidden="true">
+        <svg class="doves-svg" viewBox="0 0 420 170" fill="none"><use href="#doves-symbol"/></svg>
+      </div>
+
+      <h2 class="reveal">نعدّ الأيام للقائكم</h2>
+      <div class="ornament light reveal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
+      </div>
+      <div class="banner-ribbon reveal reveal-delay-1">
+        <div><span class="cd-num" id="days">--</span><span class="cd-lbl">يوم</span></div>
+        <div><span class="cd-num" id="hours">--</span><span class="cd-lbl">ساعة</span></div>
+        <div><span class="cd-num" id="minutes">--</span><span class="cd-lbl">دقيقة</span></div>
+        <div><span class="cd-num" id="seconds">--</span><span class="cd-lbl">ثانية</span></div>
+      </div>
+      <div class="olive-note reveal reveal-delay-2" id="countdownNote">وبحضوركم تكتمل أفراحنا</div>
+    </section>
+
+    <!-- القسم الثالث -->
+    <section class="section-sky manuscript-paper edge-pattern-light">
+      <div class="manuscript-layer" aria-hidden="true"></div>
+      <div class="frame-overlay frame-dark-gold" aria-hidden="true"></div>
+      <div class="edge-top" aria-hidden="true"></div>
+      <div class="edge-bottom" aria-hidden="true"></div>
+
+      <div class="doves-wrap doves-light reveal" aria-hidden="true">
+        <svg class="doves-svg" viewBox="0 0 420 170" fill="none"><use href="#doves-symbol"/></svg>
+      </div>
+
+      <div class="sky-title reveal">مفاجأة صغيرة</div>
+      <div class="ornament light reveal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
+      </div>
+
+      <div class="scratch-frame-wrap reveal reveal-delay-1">
+        <svg class="scratch-ornate-svg" viewBox="0 0 292 292" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5df9f"/>
+              <stop offset="45%" stop-color="#c69b42"/>
+              <stop offset="100%" stop-color="#f7e5b4"/>
+            </linearGradient>
+          </defs>
+          <circle cx="146" cy="146" r="126" fill="none" stroke="url(#goldFrameGrad)" stroke-width="2.2" stroke-dasharray="7 5"/>
+          <circle cx="146" cy="146" r="118" fill="none" stroke="url(#goldFrameGrad)" stroke-width="3.5"/>
+          <g fill="none" stroke="url(#goldFrameGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M146 8 C158 20 166 28 146 40 C126 28 134 20 146 8 Z" fill="url(#goldFrameGrad)"/>
+            <path d="M146 284 C158 272 166 264 146 252 C126 264 134 272 146 284 Z" fill="url(#goldFrameGrad)"/>
+            <path d="M8 146 C20 134 28 126 40 146 C28 166 20 158 8 146 Z" fill="url(#goldFrameGrad)"/>
+            <path d="M284 146 C272 134 264 126 252 146 C264 166 272 158 284 146 Z" fill="url(#goldFrameGrad)"/>
+            <path d="M54 54 C36 72 34 102 52 118 C64 102 64 82 82 72 C98 64 116 64 130 48 C104 34 74 36 54 54 Z"/>
+            <path d="M238 54 C256 72 258 102 240 118 C228 102 228 82 210 72 C194 64 176 64 162 48 C188 34 218 36 238 54 Z"/>
+            <path d="M54 238 C36 220 34 190 52 174 C64 190 64 210 82 220 C98 228 116 228 130 244 C104 258 74 256 54 238 Z"/>
+            <path d="M238 238 C256 220 258 190 240 174 C228 190 228 210 210 220 C194 228 176 228 162 244 C188 258 218 256 238 238 Z"/>
+          </g>
+          <g fill="#f5df9f">
+            <circle cx="146" cy="24" r="2.6"/>
+            <circle cx="146" cy="268" r="2.6"/>
+            <circle cx="24" cy="146" r="2.6"/>
+            <circle cx="268" cy="146" r="2.6"/>
+            <circle cx="56" cy="56" r="3"/>
+            <circle cx="236" cy="56" r="3"/>
+            <circle cx="56" cy="236" r="3"/>
+            <circle cx="236" cy="236" r="3"/>
+          </g>
+        </svg>
+
+        <div class="scratch-card">
+          <div class="scratch-secret">
+            <strong>30 / 12 / 2026</strong>
+            ننتظركم الساعة 8:00 مساءً<br>في السقيلبية
+          </div>
+          <canvas id="scratchCanvas" width="196" height="196"></canvas>
+        </div>
+      </div>
+
+      <div class="scratch-hint reveal reveal-delay-2" id="scratchHint">مرّر إصبعك لمسح الطبقة وكشف الرسالة</div>
+    </section>
+
+    <!-- الصفحة الأخيرة -->
+    <section class="section-place manuscript-paper edge-pattern-dark">
+      <div class="manuscript-layer" aria-hidden="true"></div>
+      <img class="frame-overlay blend-white-bg gold-frame-source" src="./PicsArt_12-24-02.03.40.png" alt="" aria-hidden="true">
+      <div class="edge-top" aria-hidden="true"></div>
+      <div class="edge-bottom" aria-hidden="true"></div>
+
+      <div class="doves-wrap doves-dark reveal" aria-hidden="true">
+        <svg class="doves-svg" viewBox="0 0 420 170" fill="none"><use href="#doves-symbol"/></svg>
+      </div>
+
+      <h3 class="reveal">المكان وتأكيد الحضور</h3>
+      <div class="ornament reveal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>
+      </div>
+      <div class="place-text reveal reveal-delay-1">
+        السقيلبية – حماة – سوريا<br>
+        اختر أحد الخيارات أدناه للوصول أو التأكيد
+      </div>
+      <div class="actions reveal reveal-delay-2">
+        <a class="btn btn-map" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B3%D9%82%D9%8A%D9%84%D8%A8%D9%8A%D8%A9+%D8%AD%D9%85%D8%A7%D8%A9+%D8%B3%D9%88%D8%B1%D9%8A%D8%A7" target="_blank" rel="noopener">
+          <span class="btn-content">
+            <span class="btn-title">📍 الموقع على الخريطة</span>
+            <span class="btn-sub">اضغط لفتح خرائط Google (السقيلبية)</span>
+          </span>
+          <span class="btn-arrow">←</span>
+        </a>
+        <a class="btn btn-cal" id="calendarBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81+%D9%85%D8%AD%D9%85%D8%AF+%D9%88%D8%B3%D9%87%D8%A7%D9%85&dates=20261230T180000Z/20261230T220000Z&details=%D8%AF%D8%B9%D9%88%D8%A9+%D8%AD%D8%B6%D9%88%D8%B1+%D8%AD%D9%81%D9%84+%D8%B2%D9%81%D8%A7%D9%81+%D9%85%D8%AD%D9%85%D8%AF+%D9%88%D8%B3%D9%87%D8%A7%D9%85&location=%D8%A7%D9%84%D8%B3%D9%82%D9%8A%D9%84%D8%A8%D9%8A%D8%A9%D8%8C+%D8%AD%D9%85%D8%A7%D8%A9%D8%8C+%D8%B3%D9%88%D8%B1%D9%8A%D8%A7" target="_blank" rel="noopener">
+          <span class="btn-content">
+            <span class="btn-title">📅 إضافة إلى التقويم</span>
+            <span class="btn-sub">حفظ الموعد في تقويم Google</span>
+          </span>
+          <span class="btn-arrow">←</span>
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/963936374384?text=%D9%85%D8%A8%D8%A7%D8%B1%D9%83%20%D9%84%D9%85%D8%AD%D9%85%D8%AF%20%D9%88%D8%B3%D9%87%D8%A7%D9%85%D8%8C%20%D8%A3%D8%A4%D9%83%D8%AF%20%D8%AD%D8%B6%D9%88%D8%B1%D9%8A%20%D9%84%D8%AD%D9%81%D9%84%20%D8%A7%D9%84%D8%B2%D9%81%D8%A7%D9%81" target="_blank" rel="noopener">
+          <span class="btn-content">
+            <span class="btn-title">💬 تأكيد الحضور عبر واتساب</span>
+            <span class="btn-sub">اضغط لإرسال رسالة تأكيد مباشرة</span>
+          </span>
+          <span class="btn-arrow">←</span>
+        </a>
+      </div>
+
+      <div class="brand-footer" aria-label="تصميم">
+        <a class="brand-link" href="https://www.facebook.com/share/1KPsdQVcGS/" target="_blank" rel="noopener noreferrer">HS Design</a>
+        <span>Hassan Suleiman</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function bindGoldFrame() {
+      const candidates = [
+        './PicsArt_12-24-02.03.40.png',
+        './frame.png',
+        './frame.jpg',
+        './border.png'
+      ];
+      const imgs = document.querySelectorAll('.gold-frame-source');
+      if (!imgs.length) return;
+
+      function tryPath(index) {
+        if (index >= candidates.length) return;
+        const probe = new Image();
+        probe.onload = () => {
+          document.documentElement.style.setProperty('--gold-frame-img', `url("${candidates[index]}")`);
+          imgs.forEach((img) => { img.src = candidates[index]; });
+        };
+        probe.onerror = () => tryPath(index + 1);
+        probe.src = candidates[index];
+      }
+      tryPath(0);
+    })();
+
+    (function generateScrollTexture() {
+      const c = document.createElement('canvas');
+      c.width = 320;
+      c.height = 320;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(c.width, c.height);
+      const d = img.data;
+
+      let seed = 1337;
+      function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+
+      for (let i = 0; i < d.length; i += 4) {
+        const base = 185 + (rand() - 0.5) * 44;
+        d[i] = Math.min(255, Math.max(0, base + 8));
+        d[i + 1] = Math.min(255, Math.max(0, base + 2));
+        d[i + 2] = Math.min(255, Math.max(0, base - 10));
+        d[i + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+
+      for (let i = 0; i < 420; i++) {
+        const x = rand() * c.width;
+        const y = rand() * c.height;
+        const len = 4 + rand() * 14;
+        const angle = (rand() - 0.5) * 0.45 + (rand() > 0.72 ? Math.PI / 2 : 0);
+        ctx.strokeStyle = rand() > 0.5 ? 'rgba(255,252,245,0.16)' : 'rgba(65,45,30,0.11)';
+        ctx.lineWidth = 0.6 + rand() * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + Math.cos(angle) * len, y + Math.sin(angle) * len);
+        ctx.stroke();
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const x = rand() * c.width;
+        const y = rand() * c.height;
+        const r = 18 + rand() * 48;
+        const g = ctx.createRadialGradient(x, y, 2, x, y, r);
+        g.addColorStop(0, rand() > 0.5 ? 'rgba(255,250,240,0.08)' : 'rgba(90,64,42,0.07)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      document.documentElement.style.setProperty('--scroll-texture', `url("${c.toDataURL('image/png')}")`);
+    })();
+
+    const inviteMusic = document.getElementById('inviteMusic');
+    const audioToggle = document.getElementById('audioToggle');
+    const audioIcon = document.getElementById('audioIcon');
+    const audioLabel = document.getElementById('audioLabel');
+
+    function syncAudioUi() {
+      const playing = inviteMusic && !inviteMusic.paused;
+      if (audioIcon) audioIcon.textContent = playing ? '🔊' : '🔇';
+      if (audioLabel) audioLabel.textContent = playing ? 'إيقاف' : 'تشغيل';
+    }
+
+    function playInviteMusic() {
+      if (!inviteMusic) return;
+      inviteMusic.volume = 0.45;
+      inviteMusic.play().then(() => {
+        if (audioToggle) audioToggle.classList.add('ready');
+        syncAudioUi();
+      }).catch(() => {
+        if (audioToggle) audioToggle.classList.add('ready');
+        syncAudioUi();
+      });
+    }
+
+    function toggleMusic() {
+      if (!inviteMusic) return;
+      if (inviteMusic.paused) {
+        inviteMusic.play().catch(() => {});
+      } else {
+        inviteMusic.pause();
+      }
+      syncAudioUi();
+    }
+
+    let writingStarted = false;
+
+    function startNamesWriting() {
+      if (writingStarted) return;
+      writingStarted = true;
+      const namesEl = document.getElementById('typeNames');
+      if (namesEl) namesEl.classList.add('writing');
+    }
+
+    function initReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    function unlockGate() {
+      const gate = document.getElementById('gate');
+      if (gate.classList.contains('open')) return;
+      gate.classList.add('open');
+      playInviteMusic();
+
+      setTimeout(() => startNamesWriting(), 650);
+
+      setTimeout(() => {
+        gate.classList.add('hidden');
+        document.body.classList.remove('gate-locked');
+        initReveal();
+      }, 1750);
+    }
+
+    const target = Date.parse("2026-12-30T20:00:00+02:00");
+    const noteEl = document.getElementById('countdownNote');
+    function tick() {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '0';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        if (noteEl) noteEl.textContent = 'أهلاً بكم في ليلة فرحنا';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = d;
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const scratchHint = document.getElementById('scratchHint');
+
+    function drawScratchLayer() {
+      ctx.globalCompositeOperation = 'source-over';
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#e5cf9f');
+      grad.addColorStop(0.5, '#cbb079');
+      grad.addColorStop(1, '#dfc58e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#3a2622';
+      ctx.font = '17px "Aref Ruqaa", serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('امسح هنا لكشف المفاجأة', canvas.width / 2, canvas.height / 2);
+    }
+    drawScratchLayer();
+
+    let drawing = false;
+    let revealed = false;
+    let strokesSinceCheck = 0;
+
+    function checkScratchProgress() {
+      if (revealed) return;
+      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let transparentCount = 0;
+      let totalSampled = 0;
+      for (let i = 3; i < pixels.length; i += 16) {
+        totalSampled++;
+        if (pixels[i] < 128) transparentCount++;
+      }
+      if (transparentCount / totalSampled >= 0.65) {
+        revealed = true;
+        drawing = false;
+        canvas.classList.add('revealed');
+        if (scratchHint) scratchHint.textContent = 'تم كشف المفاجأة — ننتظركم بكل حب';
+      }
+    }
+
+    function scratchAt(e) {
+      if (!drawing || revealed) return;
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      strokesSinceCheck++;
+      if (strokesSinceCheck % 8 === 0) checkScratchProgress();
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (revealed) return;
+      drawing = true;
+      canvas.setPointerCapture(e.pointerId);
+      scratchAt(e);
+    });
+    canvas.addEventListener('pointermove', scratchAt);
+    function stopScratch(e) {
+      if (!drawing) return;
+      drawing = false;
+      if (e && canvas.hasPointerCapture(e.pointerId)) {
+        canvas.releasePointerCapture(e.pointerId);
+      }
+      checkScratchProgress();
+    }
+    canvas.addEventListener('pointerup', stopScratch);
+    canvas.addEventListener('pointercancel', stopScratch);
+  </script>
+</body>
+</html>
